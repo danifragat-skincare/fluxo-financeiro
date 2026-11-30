@@ -14,7 +14,7 @@
     {
       "id": "9b0b4b7a",
       "nome": "Cartão",
-      "valor": 230,
+      "valor": 255,
       "ativo": true,
       "frequencia": "quinzenal"
     },
@@ -3421,7 +3421,7 @@
         {
           "id": "35cf86c6",
           "nome": "Cartão",
-          "valor": 230,
+          "valor": 255,
           "parcela": null,
           "nota": null,
           "pago": false,
