@@ -3489,6 +3489,15 @@
           "nota": null,
           "pago": false,
           "recorrente": false
+        },
+        {
+          "id": "05413f3a",
+          "nome": "Total pass",
+          "valor": 89.9,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": false
         }
       ]
     }
