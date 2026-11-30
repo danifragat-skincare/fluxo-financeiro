@@ -3507,6 +3507,18 @@
           "nota": null,
           "pago": false,
           "recorrente": false
+        },
+        {
+          "id": "ec896fb0",
+          "nome": "Tenis",
+          "valor": null,
+          "parcela": {
+            "atual": 10,
+            "total": 10
+          },
+          "nota": null,
+          "pago": false,
+          "recorrente": false
         }
       ]
     }
