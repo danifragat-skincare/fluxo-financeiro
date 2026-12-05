@@ -3433,7 +3433,7 @@
           "valor": 219.9,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": true
         },
         {
