@@ -3478,7 +3478,7 @@
           "valor": 1000,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": false
         },
         {
