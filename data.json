@@ -3484,10 +3484,10 @@
         {
           "id": "6a67f65d",
           "nome": "Netflix",
-          "valor": 89.9,
+          "valor": 102,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": false
         },
         {
@@ -3496,7 +3496,7 @@
           "valor": 89.9,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": false
         },
         {
@@ -3517,7 +3517,7 @@
             "total": 10
           },
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": false
         },
         {
@@ -3529,7 +3529,7 @@
             "total": 10
           },
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": false
         },
         {
@@ -3547,7 +3547,7 @@
           "valor": 160,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": false
         }
       ]
