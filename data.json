@@ -57,6 +57,38 @@
       "ativo": true,
       "frequencia": "mensal",
       "quinzenaMensal": "B"
+    },
+    {
+      "id": "a45da251",
+      "nome": "Netflix",
+      "valor": 102,
+      "ativo": true,
+      "frequencia": "mensal",
+      "quinzenaMensal": "A"
+    },
+    {
+      "id": "5853a781",
+      "nome": "Claude",
+      "valor": 120,
+      "ativo": true,
+      "frequencia": "mensal",
+      "quinzenaMensal": "A"
+    },
+    {
+      "id": "216abcbf",
+      "nome": "Total pass",
+      "valor": 89.9,
+      "ativo": true,
+      "frequencia": "mensal",
+      "quinzenaMensal": "A"
+    },
+    {
+      "id": "c28b0977",
+      "nome": "Ksinha",
+      "valor": 40,
+      "ativo": true,
+      "frequencia": "mensal",
+      "quinzenaMensal": "A"
     }
   ],
   "periods": [
