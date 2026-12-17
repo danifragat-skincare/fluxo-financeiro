@@ -89,6 +89,14 @@
       "ativo": true,
       "frequencia": "mensal",
       "quinzenaMensal": "A"
+    },
+    {
+      "id": "c2c53ff1",
+      "nome": "Chat GPT",
+      "valor": 39.9,
+      "ativo": true,
+      "frequencia": "mensal",
+      "quinzenaMensal": "B"
     }
   ],
   "periods": [
@@ -3646,6 +3654,15 @@
           "id": "a778e85b",
           "nome": "Claro",
           "valor": 130,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "fb3c2069",
+          "nome": "Chat GPT",
+          "valor": 39.9,
           "parcela": null,
           "nota": null,
           "pago": false,
