@@ -3625,15 +3625,6 @@
           "recorrente": true
         },
         {
-          "id": "340664b2",
-          "nome": "Claro",
-          "valor": 132,
-          "parcela": null,
-          "nota": null,
-          "pago": false,
-          "recorrente": true
-        },
-        {
           "id": "42a7157c",
           "nome": "Ração e areia",
           "valor": 165,
