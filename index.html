@@ -127,8 +127,25 @@
 
       <label class="checkbox-field">
         <input type="checkbox" id="f-recorrente" />
-        <span>Repetir automaticamente nas próximas quinzenas</span>
+        <span>Repetir automaticamente</span>
       </label>
+
+      <div id="freq-recorrente-row" class="field-row" hidden>
+        <label class="field">
+          <span>Repetir</span>
+          <select id="f-freq">
+            <option value="quinzenal">A cada quinzena (15 dias)</option>
+            <option value="mensal">1x por mês (30 dias)</option>
+          </select>
+        </label>
+        <label class="field" id="freq-quinzena-field" hidden>
+          <span>Em qual quinzena</span>
+          <select id="f-freq-quinzena">
+            <option value="A">Dia 05</option>
+            <option value="B">Dia 20</option>
+          </select>
+        </label>
+      </div>
 
       <div class="modal-actions">
         <button type="button" id="btn-delete-item" class="btn btn-danger-text" hidden>Excluir conta</button>

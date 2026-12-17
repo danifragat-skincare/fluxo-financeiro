@@ -419,12 +419,27 @@ function openItemModal(itemId) {
     el("f-pago").checked = !!it.pago;
     el("f-recorrente").checked = !!it.recorrente;
     el("btn-delete-item").hidden = false;
+
+    // pré-preenche a frequência com base na conta fixa já existente (se houver)
+    const key = it.nome.trim().toLowerCase();
+    const existing = (appData.recorrentes || []).find((r) => r.nome.trim().toLowerCase() === key);
+    el("f-freq").value = existing && existing.frequencia === "mensal" ? "mensal" : "quinzenal";
+    el("f-freq-quinzena").value = existing && existing.quinzenaMensal === "B" ? "B" : "A";
   } else {
     el("item-modal-title").textContent = "Adicionar conta";
     el("btn-delete-item").hidden = true;
+    el("f-freq").value = "quinzenal";
+    el("f-freq-quinzena").value = "A";
   }
+  updateFreqRowVisibility();
   el("modal-item").hidden = false;
   setTimeout(() => el("f-nome").focus(), 50);
+}
+
+function updateFreqRowVisibility() {
+  const show = el("f-recorrente").checked;
+  el("freq-recorrente-row").hidden = !show;
+  el("freq-quinzena-field").hidden = !show || el("f-freq").value !== "mensal";
 }
 
 function closeItemModal() {
@@ -442,6 +457,8 @@ function submitItemForm(ev) {
   const nota = el("f-nota").value.trim() || null;
   const pago = el("f-pago").checked;
   const recorrente = el("f-recorrente").checked;
+  const frequencia = el("f-freq").value === "mensal" ? "mensal" : "quinzenal";
+  const quinzenaMensal = el("f-freq-quinzena").value === "B" ? "B" : "A";
   const parcela = pAtual && pTotal ? { atual: Math.round(pAtual), total: Math.round(pTotal) } : null;
 
   const period = currentPeriod();
@@ -454,7 +471,7 @@ function submitItemForm(ev) {
   }
 
   if (recorrente) {
-    upsertRecorrenteFromItem(nome, valor);
+    upsertRecorrenteFromItem(nome, valor, frequencia, quinzenaMensal);
   }
 
   closeItemModal();
@@ -462,14 +479,23 @@ function submitItemForm(ev) {
   markDirtyAndSync();
 }
 
-function upsertRecorrenteFromItem(nome, valor) {
+function upsertRecorrenteFromItem(nome, valor, frequencia, quinzenaMensal) {
   const key = nome.trim().toLowerCase();
   const existing = appData.recorrentes.find((r) => r.nome.trim().toLowerCase() === key);
   if (existing) {
     existing.valor = valor ?? existing.valor;
     existing.ativo = true;
+    if (frequencia) existing.frequencia = frequencia;
+    if (frequencia === "mensal") existing.quinzenaMensal = quinzenaMensal || existing.quinzenaMensal || "A";
   } else {
-    appData.recorrentes.push({ id: uid(), nome, valor: valor ?? 0, ativo: true });
+    appData.recorrentes.push({
+      id: uid(),
+      nome,
+      valor: valor ?? 0,
+      ativo: true,
+      frequencia: frequencia || "quinzenal",
+      quinzenaMensal: frequencia === "mensal" ? quinzenaMensal || "A" : undefined,
+    });
   }
 }
 
@@ -796,6 +822,8 @@ function wireEvents() {
   el("form-item").addEventListener("submit", submitItemForm);
   el("btn-cancel-item").addEventListener("click", closeItemModal);
   el("btn-delete-item").addEventListener("click", deleteCurrentItem);
+  el("f-recorrente").addEventListener("change", updateFreqRowVisibility);
+  el("f-freq").addEventListener("change", updateFreqRowVisibility);
 
   document.querySelector(".stats-strip .stat:nth-child(1)").addEventListener("click", openEntradaModal);
   el("form-entrada").addEventListener("submit", submitEntradaForm);
