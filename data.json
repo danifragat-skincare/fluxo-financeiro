@@ -38,7 +38,7 @@
     {
       "id": "b304e0e4",
       "nome": "Claro",
-      "valor": 132,
+      "valor": 130,
       "ativo": true,
       "frequencia": "mensal",
       "quinzenaMensal": "B"
@@ -3637,6 +3637,15 @@
           "id": "4dba161a",
           "nome": "Apple watch",
           "valor": 270,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "a778e85b",
+          "nome": "Claro",
+          "valor": 130,
           "parcela": null,
           "nota": null,
           "pago": false,
