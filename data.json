@@ -3460,7 +3460,7 @@
           "valor": 255,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": true
         },
         {
@@ -3478,7 +3478,7 @@
           "valor": 170,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": true
         },
         {
@@ -3487,7 +3487,7 @@
           "valor": 132,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": true
         },
         {
@@ -3496,7 +3496,7 @@
           "valor": 165,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": true
         },
         {
@@ -3505,7 +3505,7 @@
           "valor": 1100,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": false
         },
         {
@@ -3541,7 +3541,7 @@
           "valor": 120,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": false
         },
         {
