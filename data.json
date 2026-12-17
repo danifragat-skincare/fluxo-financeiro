@@ -3587,6 +3587,62 @@
           "recorrente": false
         }
       ]
+    },
+    {
+      "id": "2026-12-B",
+      "mes": 12,
+      "ano": 2026,
+      "quinzena": "B",
+      "dataInicio": "2026-12-20",
+      "label": "20/12 a 05/01",
+      "entrada": 4542,
+      "items": [
+        {
+          "id": "1de41b41",
+          "nome": "Moto",
+          "valor": 1081,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "aba6d6a3",
+          "nome": "Unha",
+          "valor": 170,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "340664b2",
+          "nome": "Claro",
+          "valor": 132,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "42a7157c",
+          "nome": "Ração e areia",
+          "valor": 165,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "4dba161a",
+          "nome": "Apple watch",
+          "valor": 270,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        }
+      ]
     }
   ],
   "orcamentos": [
