@@ -9,21 +9,24 @@
       "nome": "Moto",
       "valor": 1081,
       "ativo": true,
-      "frequencia": "quinzenal"
+      "frequencia": "mensal",
+      "quinzenaMensal": "B"
     },
     {
       "id": "9b0b4b7a",
       "nome": "Cartão",
       "valor": 255,
       "ativo": true,
-      "frequencia": "quinzenal"
+      "frequencia": "mensal",
+      "quinzenaMensal": "A"
     },
     {
       "id": "94a3b88c",
       "nome": "Edmar",
       "valor": 219.9,
       "ativo": true,
-      "frequencia": "quinzenal"
+      "frequencia": "mensal",
+      "quinzenaMensal": "A"
     },
     {
       "id": "956872d7",
@@ -37,7 +40,8 @@
       "nome": "Claro",
       "valor": 132,
       "ativo": true,
-      "frequencia": "quinzenal"
+      "frequencia": "mensal",
+      "quinzenaMensal": "B"
     },
     {
       "id": "6057520c",
