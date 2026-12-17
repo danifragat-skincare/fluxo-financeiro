@@ -31,7 +31,7 @@
     {
       "id": "956872d7",
       "nome": "Unha",
-      "valor": 170,
+      "valor": 200,
       "ativo": true,
       "frequencia": "quinzenal"
     },
@@ -3618,7 +3618,7 @@
         {
           "id": "aba6d6a3",
           "nome": "Unha",
-          "valor": 170,
+          "valor": 200,
           "parcela": null,
           "nota": null,
           "pago": false,
