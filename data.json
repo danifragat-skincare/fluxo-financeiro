@@ -7,7 +7,7 @@
     {
       "id": "1e11e3d9",
       "nome": "Moto",
-      "valor": 1081,
+      "valor": 948,
       "ativo": true,
       "frequencia": "mensal",
       "quinzenaMensal": "B"
@@ -3625,10 +3625,10 @@
         {
           "id": "1de41b41",
           "nome": "Moto",
-          "valor": 1081,
+          "valor": 948,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": true
         },
         {
