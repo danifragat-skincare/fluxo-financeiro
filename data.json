@@ -3713,6 +3713,89 @@
           "recorrente": false
         }
       ]
+    },
+    {
+      "id": "2027-01-A",
+      "mes": 1,
+      "ano": 2027,
+      "quinzena": "A",
+      "dataInicio": "2027-01-05",
+      "label": "05/01 a 20/01",
+      "entrada": 4042,
+      "items": [
+        {
+          "id": "8e59454b",
+          "nome": "Cartão",
+          "valor": 255,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "c3670be0",
+          "nome": "Edmar",
+          "valor": 219.9,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "8e9dff59",
+          "nome": "Unha",
+          "valor": 200,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "08c2f73a",
+          "nome": "Ração e areia",
+          "valor": 165,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "87e9c32c",
+          "nome": "Netflix",
+          "valor": 102,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "5a4615e3",
+          "nome": "Claude",
+          "valor": 120,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "1fb1ef63",
+          "nome": "Total pass",
+          "valor": 89.9,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        },
+        {
+          "id": "c41d5c82",
+          "nome": "Ksinha",
+          "valor": 40,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": true
+        }
+      ]
     }
   ],
   "orcamentos": [
