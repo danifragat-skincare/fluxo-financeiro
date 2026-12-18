@@ -3794,6 +3794,15 @@
           "nota": null,
           "pago": false,
           "recorrente": true
+        },
+        {
+          "id": "dbeff807",
+          "nome": "Colonoscopia",
+          "valor": 1650,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": false
         }
       ]
     }
