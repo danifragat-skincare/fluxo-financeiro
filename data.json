@@ -3693,6 +3693,15 @@
           "nota": null,
           "pago": false,
           "recorrente": false
+        },
+        {
+          "id": "3f6c5156",
+          "nome": "Ge 2",
+          "valor": 300,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": false
         }
       ]
     }
