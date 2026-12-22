@@ -6,6 +6,7 @@ import * as store from "./storage.js";
 let appData = null; // { meta, recorrentes, periods }
 let currentIndex = 0;
 let editingItemId = null; // null = criando nova conta
+let editingContext = "period"; // "period" | "bonus" — qual lista o modal-item está editando
 let syncTimer = null;
 let periodsModalEl = null;
 
@@ -231,6 +232,8 @@ async function initialLoad() {
   }
 
   if (!appData.orcamentos) appData.orcamentos = [];
+  if (!appData.bonusFimAno) appData.bonusFimAno = { valor: 0, itens: [] };
+  if (!appData.bonusFimAno.itens) appData.bonusFimAno.itens = [];
   for (const r of appData.recorrentes || []) {
     if (!r.frequencia) r.frequencia = "quinzenal";
     if (r.frequencia === "mensal" && !r.quinzenaMensal) r.quinzenaMensal = "A";
@@ -403,10 +406,35 @@ function togglePago(itemId) {
 
 /* ===================== Modal: conta ===================== */
 
-function openItemModal(itemId) {
+function openItemModal(itemId, context = "period") {
   editingItemId = itemId || null;
+  editingContext = context;
   const form = el("form-item");
   form.reset();
+
+  const isBonus = context === "bonus";
+  el("parcela-row").hidden = isBonus;
+  el("recorrente-field").hidden = isBonus;
+  if (isBonus) el("freq-recorrente-row").hidden = true;
+
+  if (isBonus) {
+    const list = appData.bonusFimAno.itens;
+    if (itemId) {
+      const it = list.find((x) => x.id === itemId);
+      el("item-modal-title").textContent = "Editar item do bônus";
+      el("f-nome").value = it.nome;
+      el("f-valor").value = it.valor ?? "";
+      el("f-nota").value = it.nota || "";
+      el("f-pago").checked = !!it.pago;
+      el("btn-delete-item").hidden = false;
+    } else {
+      el("item-modal-title").textContent = "Adicionar item do bônus";
+      el("btn-delete-item").hidden = true;
+    }
+    el("modal-item").hidden = false;
+    setTimeout(() => el("f-nome").focus(), 50);
+    return;
+  }
 
   if (itemId) {
     const it = currentPeriod().items.find((x) => x.id === itemId);
@@ -445,6 +473,7 @@ function updateFreqRowVisibility() {
 function closeItemModal() {
   el("modal-item").hidden = true;
   editingItemId = null;
+  editingContext = "period";
 }
 
 function submitItemForm(ev) {
@@ -452,10 +481,25 @@ function submitItemForm(ev) {
   const nome = el("f-nome").value.trim();
   if (!nome) return;
   const valor = toNum(el("f-valor").value);
-  const pAtual = toNum(el("f-parcela-atual").value);
-  const pTotal = toNum(el("f-parcela-total").value);
   const nota = el("f-nota").value.trim() || null;
   const pago = el("f-pago").checked;
+
+  if (editingContext === "bonus") {
+    const list = appData.bonusFimAno.itens;
+    if (editingItemId) {
+      const it = list.find((x) => x.id === editingItemId);
+      Object.assign(it, { nome, valor, nota, pago });
+    } else {
+      list.push({ id: uid(), nome, valor, nota, pago });
+    }
+    closeItemModal();
+    renderBonus();
+    markDirtyAndSync();
+    return;
+  }
+
+  const pAtual = toNum(el("f-parcela-atual").value);
+  const pTotal = toNum(el("f-parcela-total").value);
   const recorrente = el("f-recorrente").checked;
   const frequencia = el("f-freq").value === "mensal" ? "mensal" : "quinzenal";
   const quinzenaMensal = el("f-freq-quinzena").value === "B" ? "B" : "A";
@@ -501,11 +545,105 @@ function upsertRecorrenteFromItem(nome, valor, frequencia, quinzenaMensal) {
 
 function deleteCurrentItem() {
   if (!editingItemId) return;
+
+  if (editingContext === "bonus") {
+    appData.bonusFimAno.itens = appData.bonusFimAno.itens.filter((x) => x.id !== editingItemId);
+    closeItemModal();
+    renderBonus();
+    markDirtyAndSync();
+    return;
+  }
+
   const period = currentPeriod();
   period.items = period.items.filter((x) => x.id !== editingItemId);
   closeItemModal();
   render();
   markDirtyAndSync();
+}
+
+/* ===================== Modal: bônus de fim de ano ===================== */
+
+function openBonusModal() {
+  el("f-bonus-valor").value = appData.bonusFimAno.valor || "";
+  renderBonus();
+  el("modal-bonus").hidden = false;
+}
+
+function closeBonusModal() {
+  el("modal-bonus").hidden = true;
+}
+
+function saveBonusValor() {
+  appData.bonusFimAno.valor = toNum(el("f-bonus-valor").value) || 0;
+  renderBonus();
+  markDirtyAndSync();
+}
+
+function renderBonus() {
+  const bonus = appData.bonusFimAno;
+  const itens = bonus.itens || [];
+  const planejado = itens.reduce((s, it) => s + (it.valor || 0), 0);
+  const pago = itens.filter((it) => it.pago).reduce((s, it) => s + (it.valor || 0), 0);
+  const disponivel = (bonus.valor || 0) - planejado;
+
+  el("bonus-stat-planejado").textContent = money(planejado);
+  el("bonus-stat-disponivel").textContent = money(disponivel);
+  el("bonus-stat-pago").textContent = money(pago);
+
+  const list = el("bonus-items-list");
+  list.innerHTML = "";
+  const empty = el("bonus-empty-state");
+
+  if (itens.length === 0) {
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  for (const it of itens) {
+    const li = document.createElement("li");
+    li.className = "item-row" + (it.pago ? " pago" : "");
+    li.dataset.id = it.id;
+
+    const check = document.createElement("button");
+    check.className = "item-check";
+    check.setAttribute("aria-label", it.pago ? "Marcar como não pago" : "Marcar como pago");
+    check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>';
+    check.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      it.pago = !it.pago;
+      renderBonus();
+      markDirtyAndSync();
+    });
+
+    const body = document.createElement("div");
+    body.className = "item-body";
+    const nome = document.createElement("span");
+    nome.className = "item-nome";
+    nome.textContent = it.nome;
+    body.appendChild(nome);
+    if (it.nota) {
+      const meta = document.createElement("span");
+      meta.className = "item-meta";
+      meta.textContent = it.nota;
+      body.appendChild(meta);
+    }
+
+    const valor = document.createElement("span");
+    if (it.valor === null || it.valor === undefined) {
+      valor.className = "item-valor vazio";
+      valor.textContent = "definir";
+    } else {
+      valor.className = "item-valor";
+      valor.textContent = money(it.valor);
+    }
+
+    li.appendChild(check);
+    li.appendChild(body);
+    li.appendChild(valor);
+    li.addEventListener("click", () => openItemModal(it.id, "bonus"));
+    list.appendChild(li);
+  }
 }
 
 /* ===================== Modal: entrada ===================== */
@@ -832,6 +970,11 @@ function wireEvents() {
   el("btn-new-period").addEventListener("click", openNewPeriodModal);
   el("btn-cancel-new-period").addEventListener("click", () => (el("modal-new-period").hidden = true));
   el("btn-confirm-new-period").addEventListener("click", confirmNewPeriod);
+
+  el("btn-bonus").addEventListener("click", openBonusModal);
+  el("btn-close-bonus").addEventListener("click", closeBonusModal);
+  el("f-bonus-valor").addEventListener("change", saveBonusValor);
+  el("btn-add-bonus-item").addEventListener("click", () => openItemModal(null, "bonus"));
 
   el("btn-settings").addEventListener("click", openSettingsModal);
   el("btn-close-settings").addEventListener("click", () => (el("modal-settings").hidden = true));

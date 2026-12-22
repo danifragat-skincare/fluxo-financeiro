@@ -98,6 +98,11 @@ input { font-family: inherit; }
   margin: 0;
   letter-spacing: 0.2px;
 }
+.hero-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .icon-btn {
   background: rgba(255,255,255,0.14);
   border: none;
@@ -111,6 +116,24 @@ input { font-family: inherit; }
   cursor: pointer;
 }
 .icon-btn:active { background: rgba(255,255,255,0.24); }
+
+.bonus-stats {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  margin: 2px 0 10px;
+}
+.bonus-stat {
+  flex: 1;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bonus-stat + .bonus-stat { border-left: 1px solid var(--line); }
+.bonus-stat-label { font-size: 0.68rem; color: var(--muted); }
+.bonus-stat-valor { font-size: 0.9rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 .saldo-block {
   display: flex;
@@ -392,6 +415,7 @@ input { font-family: inherit; }
   z-index: 50;
 }
 .modal-overlay[hidden] { display: none; }
+#modal-item { z-index: 60; }
 .modal-sheet {
   background: var(--surface);
   width: 100%;
@@ -431,6 +455,7 @@ input { font-family: inherit; }
   gap: 5px;
   margin-bottom: 14px;
 }
+.field[hidden] { display: none; }
 .field span { font-size: 0.78rem; color: var(--muted); }
 .field input {
   border: 1.4px solid var(--line);
@@ -447,6 +472,7 @@ input { font-family: inherit; }
   outline-offset: 1px;
 }
 .field-row { display: flex; gap: 10px; min-width: 0; }
+.field-row[hidden] { display: none; }
 .field-row .field { flex: 1; min-width: 0; }
 
 .checkbox-field {
@@ -457,6 +483,7 @@ input { font-family: inherit; }
   font-size: 0.92rem;
   color: var(--ink-soft);
 }
+.checkbox-field[hidden] { display: none; }
 .checkbox-field input { width: 19px; height: 19px; accent-color: var(--accent); }
 
 .modal-actions {
