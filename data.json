@@ -3711,15 +3711,6 @@
           "nota": null,
           "pago": true,
           "recorrente": false
-        },
-        {
-          "id": "b42dcca1",
-          "nome": "Exame",
-          "valor": 290,
-          "parcela": null,
-          "nota": null,
-          "pago": false,
-          "recorrente": false
         }
       ]
     },
