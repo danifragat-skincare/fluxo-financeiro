@@ -3831,5 +3831,9 @@
       "nome": "Mercado",
       "valor": 500
     }
-  ]
+  ],
+  "bonusFimAno": {
+    "valor": 0,
+    "itens": []
+  }
 }
