@@ -3825,6 +3825,14 @@
   ],
   "bonusFimAno": {
     "valor": 4042,
-    "itens": []
+    "itens": [
+      {
+        "id": "8603f996",
+        "nome": "Exame",
+        "valor": 390,
+        "nota": null,
+        "pago": false
+      }
+    ]
   }
 }
