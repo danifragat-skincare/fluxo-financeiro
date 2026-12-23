@@ -3853,6 +3853,13 @@
         "valor": 1350,
         "nota": null,
         "pago": true
+      },
+      {
+        "id": "d21449e5",
+        "nome": "exame de vista",
+        "valor": 150,
+        "nota": null,
+        "pago": false
       }
     ]
   }
