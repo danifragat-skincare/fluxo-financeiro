@@ -3711,6 +3711,15 @@
           "nota": null,
           "pago": true,
           "recorrente": false
+        },
+        {
+          "id": "2374f538",
+          "nome": "fechamento",
+          "valor": 1280,
+          "parcela": null,
+          "nota": null,
+          "pago": true,
+          "recorrente": false
         }
       ]
     },
