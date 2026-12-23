@@ -3637,7 +3637,7 @@
           "valor": 200,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": true
         },
         {
@@ -3646,7 +3646,7 @@
           "valor": 165,
           "parcela": null,
           "nota": null,
-          "pago": false,
+          "pago": true,
           "recorrente": true
         },
         {
