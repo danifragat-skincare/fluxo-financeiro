@@ -3852,7 +3852,7 @@
         "nome": "Colono",
         "valor": 1350,
         "nota": null,
-        "pago": false
+        "pago": true
       }
     ]
   }
