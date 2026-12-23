@@ -3839,6 +3839,13 @@
         "valor": 100,
         "nota": null,
         "pago": false
+      },
+      {
+        "id": "38c7156d",
+        "nome": "BODY splash",
+        "valor": 160,
+        "nota": null,
+        "pago": false
       }
     ]
   }
