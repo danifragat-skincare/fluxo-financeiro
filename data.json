@@ -3812,6 +3812,15 @@
           "nota": null,
           "pago": false,
           "recorrente": false
+        },
+        {
+          "id": "b3905244",
+          "nome": "Empréstimo",
+          "valor": 800,
+          "parcela": null,
+          "nota": null,
+          "pago": false,
+          "recorrente": false
         }
       ]
     }
