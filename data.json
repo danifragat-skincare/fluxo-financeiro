@@ -3860,6 +3860,13 @@
         "valor": 150,
         "nota": null,
         "pago": false
+      },
+      {
+        "id": "3bc1dcd9",
+        "nome": "óculos",
+        "valor": 550,
+        "nota": null,
+        "pago": false
       }
     ]
   }
