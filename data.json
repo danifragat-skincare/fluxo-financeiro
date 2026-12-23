@@ -105,6 +105,14 @@
       "ativo": true,
       "frequencia": "mensal",
       "quinzenaMensal": "B"
+    },
+    {
+      "id": "c78ad548",
+      "nome": "Empréstimo",
+      "valor": 800,
+      "ativo": true,
+      "frequencia": "mensal",
+      "quinzenaMensal": "A"
     }
   ],
   "periods": [
@@ -3820,7 +3828,7 @@
           "parcela": null,
           "nota": null,
           "pago": false,
-          "recorrente": false
+          "recorrente": true
         }
       ]
     }
