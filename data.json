@@ -3805,15 +3805,6 @@
           "recorrente": true
         },
         {
-          "id": "dbeff807",
-          "nome": "Colonoscopia",
-          "valor": 1650,
-          "parcela": null,
-          "nota": null,
-          "pago": false,
-          "recorrente": false
-        },
-        {
           "id": "db916fd8",
           "nome": "Moto",
           "valor": 830,
