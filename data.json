@@ -3898,6 +3898,13 @@
         "valor": 170,
         "nota": null,
         "pago": false
+      },
+      {
+        "id": "c3582e69",
+        "nome": "Massagem",
+        "valor": 150,
+        "nota": null,
+        "pago": false
       }
     ]
   }
