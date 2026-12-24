@@ -3881,9 +3881,9 @@
       {
         "id": "3bc1dcd9",
         "nome": "óculos",
-        "valor": 550,
+        "valor": 480,
         "nota": null,
-        "pago": false
+        "pago": true
       },
       {
         "id": "bbd1b8dc",
