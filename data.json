@@ -3890,7 +3890,7 @@
         "nome": "mercado",
         "valor": 500,
         "nota": null,
-        "pago": false
+        "pago": true
       },
       {
         "id": "a37c3cff",
