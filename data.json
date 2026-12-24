@@ -3862,7 +3862,7 @@
         "nome": "BODY splash",
         "valor": 160,
         "nota": null,
-        "pago": false
+        "pago": true
       },
       {
         "id": "0a3739e0",
@@ -3876,7 +3876,7 @@
         "nome": "exame de vista",
         "valor": 150,
         "nota": null,
-        "pago": false
+        "pago": true
       },
       {
         "id": "3bc1dcd9",
