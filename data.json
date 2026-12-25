@@ -3855,7 +3855,7 @@
         "nome": "Laura",
         "valor": 100,
         "nota": null,
-        "pago": false
+        "pago": true
       },
       {
         "id": "38c7156d",
